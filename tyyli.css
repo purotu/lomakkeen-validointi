@@ -1,1 +1,56 @@
 /* Tyylittele lomake tässä tiedostossa. */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.virhe {
+    color: red;
+    font-weight: bold;
+}
+.kentta {
+    margin-bottom: 10px;
+}
+
+.kentta label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.kentta input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.kentta input:invalid {
+    border-color: red;
+}
+
+kentta input:valid {
+    border-color: green;
+}
+
+kentta input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.kentta input:focus:invalid {
+    border-color: red;
+}
+
+.kentta input:focus:valid {
+    border-color: green;
+}
+
+.kentta select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
