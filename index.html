@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekisteröityminen</title>
+  <link rel="stylesheet" href="tyyli.css">
+</head>
+<body>
+  <main>
+    <h1>Rekisteröityminen</h1>
+
+    <form id="lomake">
+      <div class="kentta">
+        <label for="kayttaja">Käyttäjä-ID</label>
+        <input id="kayttaja" name="kayttaja" type="text" autocomplete="username">
+        <p id="kayttaja-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="salasana">Salasana</label>
+        <input id="salasana" name="salasana" type="password" autocomplete="new-password">
+        <p id="salasana-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <!-- Lisätehtävä: salasana uudelleen -->
+
+      <div class="kentta">
+        <label for="nimi">Nimi</label>
+        <input id="nimi" name="nimi" type="text" autocomplete="name">
+        <p id="nimi-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="osoite">Osoite</label>
+        <input id="osoite" name="osoite" type="text" autocomplete="address-line1">
+        <p id="osoite-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="postinumero">Postinumero</label>
+        <input id="postinumero" name="postinumero" type="text" inputmode="numeric" autocomplete="postal-code">
+        <p id="postinumero-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="maa">Maa</label>
+        <select id="maa" name="maa">
+          <option value="">Valitse maa</option>
+          <option value="fi">Suomi</option>
+          <option value="se">Ruotsi</option>
+          <option value="no">Norja</option>
+          <option value="ee">Viro</option>
+          <option value="muu">Muu</option>
+        </select>
+        <p id="maa-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="sahkoposti">Sähköposti</label>
+        <input id="sahkoposti" name="sahkoposti" type="text" autocomplete="email">
+        <p id="sahkoposti-virhe" class="virhe" aria-live="polite"></p>
+      </div>
+
+      <div class="kentta">
+        <label for="lisatietoja">Lisätietoja (vapaaehtoinen)</label>
+        <textarea id="lisatietoja" name="lisatietoja" rows="4"></textarea>
+      </div>
+
+      <button id="laheta" type="submit">Rekisteröidy</button>
+    </form>
+
+    <p id="onnistui" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

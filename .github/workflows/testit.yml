@@ -1,0 +1,30 @@
+name: Testit
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  testit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Aja testit
+        run: npm test
+      - name: Lisätehtävät (vapaaehtoiset)
+        continue-on-error: true
+        run: npm run lisatehtavat
+      - name: Tallenna testiraportti
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testiraportti
+          path: playwright-report/
+          retention-days: 7

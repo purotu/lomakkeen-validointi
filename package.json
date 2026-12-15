@@ -1,0 +1,14 @@
+{
+  "name": "ohj4-lomakkeen-validointi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --project=tehtava",
+    "lisatehtavat": "playwright test --project=lisatehtavat",
+    "raportti": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "html-validate": "^9.0.0"
+  }
+}
