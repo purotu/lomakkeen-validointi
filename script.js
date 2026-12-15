@@ -14,6 +14,40 @@ lomake.addEventListener("submit", function (tapahtuma) {
   tapahtuma.preventDefault();
 
   // Vaihe 1: pakolliset kentät. Kun kaikki kentät ovat kunnossa, näytä viesti #onnistui-elementissä.
+  let kaikkiKunnossa = true;
+  if (lomake.kayttaja.value.trim() === "") {
+    naytaVirhe("kayttaja", "Käyttäjätunnus on pakollinen.");
+    kaikkiKunnossa = false;
+  } else {
+    naytaVirhe("kayttaja", "");
+  }
+
+  if (lomake.postinumero.value.trim() === "") {
+    naytaVirhe("postinumero", "Postinumero on pakollinen.");
+    kaikkiKunnossa = false;
+  } else {
+    naytaVirhe("postinumero", "");
+  }
+
+  if (lomake.salasana.value.trim() === "") {
+    naytaVirhe("salasana", "Salasana on pakollinen.");
+    kaikkiKunnossa = false;
+  } else {
+    naytaVirhe("salasana", "");
+  }
+
+  if (lomake.sahkoposti.value.trim() === "") {
+    naytaVirhe("sahkoposti", "Sähköposti on pakollinen.");
+    kaikkiKunnossa = false;
+  } else {
+    naytaVirhe("sahkoposti", "");
+  }
+
+  if (kaikkiKunnossa) {
+    onnistui.textContent = "Lomake lähetetty onnistuneesti!";
+  } else {
+    onnistui.textContent = "";
+  }
 
   // Vaihe 2: käyttäjä-ID ja postinumero.
 
